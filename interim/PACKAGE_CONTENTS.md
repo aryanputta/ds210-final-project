@@ -15,7 +15,7 @@ This archive contains the runnable project state for the CS 210 interim checkpoi
 - `outputs/summaries/evidence_audit.json`: executed 22-check audit receipt, including all 200 repeated model scores, and pinned official-source verification.
 - `outputs/summaries/figure_hashes.sha256`: hashes of the nine figures, confirmed identical across two runs in this environment.
 - `interim/INTERIM_REPORT.pdf`: final rendered status report with measured results and project changes.
-- `interim/preview/`: seven PNG page images, official-source proof image, and assignment-to-evidence map for visual review.
+- `interim/preview/`: eight PNG page images, official-source proof image, and assignment-to-evidence map for visual review.
 - `proposal/Submitted_Proposal.pdf`: the submitted proposal for comparison with the interim changes.
 - `README.md`, `requirements.txt`, `package.json`, and `Makefile`: setup and run instructions.
 - `interim/zip_manifest.txt` and `scripts/build_interim_zip.py`: exact package contents and the command used to rebuild the ZIP.

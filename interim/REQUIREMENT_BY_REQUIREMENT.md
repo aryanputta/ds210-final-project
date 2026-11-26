@@ -5,7 +5,7 @@ Member named in the proposal: Aryan Putta
 
 | Assignment item | Where to review it | Current evidence |
 |---|---|---|
-| Project objective | PDF section 1 | Trace and compare 43 MLPerf v5.1 Llama 2 70B Server results in SQL; test whether accelerator count and memory per accelerator predict Tokens/s on familiar and held-out hardware combinations. |
+| Project objective | PDF section 1 | Find out whether public hardware details are enough to compare systems and estimate throughput. Use 43 results from the same workload for SQL comparisons and 37 complete rows to test predictions on familiar and unseen hardware combinations. |
 | Completed components | PDF section 1; `src/run_project.py`; `src/evaluate_models.py`; `outputs/` | Cleaning, SQLite load, SQL summaries, figures, clustering, three regressors, baseline, validation. |
 | In-progress work | PDF sections 1 and 4 | Inspect additional official system or software fields to explain rates that differ despite matching count and memory. |
 | Database schema | PDF section 2; `sql/schema_sqlite.sql`; `sql/schema.sql` | Workload, system, submission tables; primary keys, foreign keys, nullable hardware, vendor and throughput checks. |

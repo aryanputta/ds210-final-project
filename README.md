@@ -2,7 +2,7 @@
 
 **CS 210 interim project | Aryan Putta**
 
-**Goal:** Use SQL to trace and compare 43 public MLPerf Inference v5.1 Llama 2 70B Server results, then test whether accelerator count and memory per accelerator predict reported throughput in Tokens/s. The model tests use the 37 rows with complete hardware fields, including tests on hardware combinations absent from training.
+**Question:** Do the hardware details in public AI benchmark results tell us how many tokens per second a system can serve? I collected 43 results for the same MLPerf Llama 2 70B Server test to compare reported throughput. SQL connects each rate to its system. I use the 37 results with clear accelerator count and memory to test predictions for familiar and unseen hardware combinations.
 
 ## Submission files
 
