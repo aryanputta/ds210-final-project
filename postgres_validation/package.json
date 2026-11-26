@@ -1,0 +1,11 @@
+{
+  "name": "cs210-postgresql-validation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "python3 ../scripts/validate_postgresql.py"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.4"
+  }
+}
