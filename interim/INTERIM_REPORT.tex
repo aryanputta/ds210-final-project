@@ -2,11 +2,12 @@
 \usepackage[margin=0.7in]{geometry}
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
-\usepackage{microtype,booktabs,tabularx,graphicx,float}
+\usepackage{microtype,booktabs,tabularx,graphicx,float,caption}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \newcommand{\file}[1]{\texttt{#1}}
+\captionsetup{justification=raggedright,singlelinecheck=false}
 \begin{document}
 \begin{center}
 {\Large\bfseries Auditing AI Benchmark Data for System Comparisons}\par
@@ -84,7 +85,7 @@ NVIDIA's mean is higher in these submitted records, but its systems also differ 
 
 I used Pandas to check IDs, convert the rate to a number, and parse a trailing \file{x N} as accelerator count and \file{N GB} as memory per accelerator. There were no duplicate IDs to remove. I flagged descriptions that mix accelerator types and left unclear specifications blank. All 43 records stay in SQL and descriptive plots. I left two mixed configurations and four records without one parseable memory value out of the model table, leaving 37 rows. I did not fill in missing values with guesses.
 
-\begin{center}\begin{tabular}{lr}\toprule Stage or check & Rows\\\midrule
+\begin{center}\begin{tabular}{l@{\hspace{2em}}r}\toprule Stage or check & Rows\\\midrule
 Source and unique IDs & 43\\
 Descriptive SQL/Pandas sample & 43\\
 Mixed configurations excluded from modeling & 2\\
@@ -179,19 +180,20 @@ JOIN system AS s ON s.system_id = b.system_id;
 -- joined_submission_count = 43
 \end{verbatim}}
 
-\clearpage
 \section*{Additional plots from the executed analysis}
 Figure 3 shows why I ran more than one train/test split. Figure 4 shows the spread in actual submitted rates, and Figure 5 shows how rates vary at recorded memory values. The full image files and the row-level data behind them are in the ZIP.
 \begin{figure}[H]
 \centering\includegraphics[width=0.58\linewidth]{../outputs/figures/repeated_model_comparison.png}
 \caption{MSE across 50 shared 29/8 train/test splits. Every method uses the same test rows within each split. Lower is better.}
 \end{figure}
-\begin{figure}[H]
-\centering\includegraphics[width=0.48\linewidth]{../outputs/figures/throughput_distribution_by_vendor.png}
-\caption{Descriptive throughput distributions for all 43 official records. The source includes different complete systems, so these distributions do not identify a vendor effect.}
-\end{figure}
-\begin{figure}[H]
-\centering\includegraphics[width=0.48\linewidth]{../outputs/figures/throughput_by_memory.png}
-\caption{Throughput and parsed memory per accelerator for the 37 complete modeling rows. A memory value alone does not determine the observed rate.}
-\end{figure}
+\begin{center}
+\begin{minipage}[t]{0.48\linewidth}
+\centering\includegraphics[width=\linewidth]{../outputs/figures/throughput_distribution_by_vendor.png}
+\captionof{figure}{Throughput for all 43 results. Different systems are included, so this does not identify a vendor effect.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering\includegraphics[width=\linewidth]{../outputs/figures/throughput_by_memory.png}
+\captionof{figure}{Throughput and memory for the 37 model rows. Memory alone does not determine the observed rate.}
+\end{minipage}
+\end{center}
 \end{document}

@@ -24,7 +24,6 @@ interim/preview/submission-page-4.png
 interim/preview/submission-page-5.png
 interim/preview/submission-page-6.png
 interim/preview/submission-page-7.png
-interim/preview/submission-page-8.png
 interim/zip_manifest.txt
 outputs/cs210_mlperf.sqlite
 outputs/figures/database_schema.png
