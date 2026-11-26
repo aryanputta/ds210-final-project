@@ -8,8 +8,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-from .paths import OUTPUTS
-
 
 def draw_schema_figure(figdir) -> None:
     """Save the workload, system, and submission relationship diagram."""

@@ -2,7 +2,7 @@
 
 **CS 210 interim project | Aryan Putta**
 
-I used SQL and Python to examine 43 public MLPerf Inference v5.1 results for Llama 2 70B in the Server scenario. The official rate is Tokens/s. All 43 records are in the database and descriptive analysis; 37 have the hardware fields needed for modeling.
+**Goal:** Use SQL to trace and compare 43 public MLPerf Inference v5.1 Llama 2 70B Server results, then test whether accelerator count and memory per accelerator predict reported throughput in Tokens/s. The model tests use the 37 rows with complete hardware fields, including tests on hardware combinations absent from training.
 
 ## Submission files
 

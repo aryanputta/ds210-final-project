@@ -9,14 +9,14 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 from sklearn.cluster import KMeans
-from sklearn.tree import DecisionTreeRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeRegressor
 
-from .paths import PROCESSED, OUTPUTS
 from .figures import make_figures
+from .paths import OUTPUTS, PROCESSED
 
 
 def analyze(data: pd.DataFrame, counts: dict) -> None:

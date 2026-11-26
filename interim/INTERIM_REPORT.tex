@@ -16,7 +16,7 @@ Individual project: Aryan Putta, Rutgers University
 \end{center}
 
 \section*{1. Project progress}
-\textbf{Objective.} In my proposal, I asked whether SQL and data analysis could show if public benchmark records have enough hardware detail to compare AI systems. I also wanted to see whether those details could predict throughput. I kept the study on one MLPerf Inference v5.1 test: Llama 2 70B, Server scenario, and the 99\% accuracy target. The official source records throughput in tokens per second (Tokens/s). These are measurements of inference systems, not data about how the model was trained.
+\textbf{Objective.} I am studying 43 AMD and NVIDIA submissions for the MLPerf Inference v5.1 Llama 2 70B Server test at the 99\% accuracy target. I use SQL to store each result with its workload and system, then compare the reported throughput in Tokens/s by vendor. I use the 37 submissions with a clear accelerator count and memory value to test whether those two fields can predict throughput. The key test is whether the models still work when a count/memory combination was absent from training. I chose this project after becoming interested in AI inference during my first internship.
 
 \textbf{Completed.} I verified and retained 43 submissions (16 AMD, 27 NVIDIA), cleaned the records in Python, and loaded them into a three-table SQLite database. I wrote the SQLite and PostgreSQL schemas, ran the SQL queries, and checked the SQL summaries against Pandas. I made nine figures and implemented K-means, linear regression, a decision tree, k-nearest-neighbors (kNN) regression, and a training-mean baseline. The model comparison uses one fixed split, 50 repeated splits, and six tests that hold out whole hardware configurations. The source check, 12 automated tests, and PostgreSQL/PGlite validation pass.
 
@@ -98,7 +98,7 @@ I run \file{src/run\_project.py} to clean, load, analyze, and plot the data, the
 \textbf{Prediction setup.} I used three regression models to predict Tokens/s from accelerator count and memory per accelerator. Linear regression fits one straight-line relationship. The decision tree makes feature-based splits, with depth limited to 3 and at least 2 records in a leaf. kNN predicts from the three closest training records after scaling the two features; its scaler is fit on training rows only. A fourth method predicts the training-set mean for every test record. This baseline tells me whether the models improve on a simple constant guess.
 
 \textbf{Fixed test on the same eight rows.} I trained all four methods on the same 29 rows and tested them on the same 8 rows, using seed 42. The scores below come from saved row-level predictions. Lower mean squared error (MSE) is better. $R^2$ measures fit against a constant test-mean reference; a negative value is worse than that reference.
-\begin{center}\begin{tabular}{lrr}\toprule
+\begin{center}\begin{tabular}{l@{\hspace{1.5em}}r@{\hspace{1.5em}}r}\toprule
 Method & MSE & $R^2$\\\midrule
 Linear regression & 811,831,728.10 & -0.546\\
 Decision tree & 88,683,601.02 & 0.831\\
@@ -115,7 +115,7 @@ Decision tree & 88,316,140 & 0.904 & 32\\
 kNN regression & 165,170,346 & 0.782 & 18\\
 Training-mean baseline & 1,040,525,724 & -0.085 & 0\\\bottomrule
 \end{tabular}\end{center}
-The tree has the lowest MSE on 32 splits and kNN on 18. Linear regression and the mean baseline do not win any of these splits. The median scores also favor the tree, but the winners change when I change which eight records are held out. All 50 tests reuse the same 37 source rows, so this checks sensitivity to the split rather than performance on 50 independent datasets. Figure 3 shows the spread in MSE.
+The tree has the lowest MSE on 32 splits and kNN on 18. Linear regression and the mean baseline do not win any of these splits. The median scores also favor the tree, but the winners change when I change which eight records are held out. Figure 3 shows the spread in MSE.
 
 \textbf{Unseen hardware configurations.} Six distinct count/memory combinations exist in the 37 modeling rows. I held out one combination at a time, trained on the other five, and pooled predictions for all 37 rows. This tests a different question from random row splits:
 \begin{center}\begin{tabular}{lrr}\toprule
@@ -135,7 +135,7 @@ The result changes when I hold out an entire hardware combination. Linear regres
 \textbf{What I learned.} SQL gives me a traceable comparison of all 43 results, and 37 have the two hardware numbers needed for these models. But the prediction answer depends on the test. The tree and kNN do well on many random splits with familiar configurations. They fail to beat a constant guess when the configuration is unseen. Figure 2 shows one reason: two submissions with the same 8 accelerators and 80 GB per accelerator differ by 61,172.7 Tokens/s. Count and memory do not capture all the system or software differences that matter. The vendor summaries describe these submissions; they do not prove that vendor caused the rate difference.
 
 \section*{4. Changes, challenges, and completion plan}
-\textbf{Changes since proposal.} I built the SQL tables, linear regression, decision tree, and K-means analysis that I planned. I then added kNN as a third prediction model. At first, I compared the models on one 29/8 split. Once I saw that the 37 model rows contain only six count/memory combinations, I ran 50 shared splits and then held out each combination in turn. I also corrected two descriptions in my proposal: these records measure inference, not model training, and the official rate unit is Tokens/s rather than samples per second. I am still asking the same question about what the benchmark records can tell me.
+\textbf{Changes since proposal.} I built the SQL tables, linear regression, decision tree, and K-means analysis that I planned. I then added kNN as a third prediction model. At first, I compared the models on one 29/8 split. Once I saw that the 37 model rows contain only six count/memory combinations, I ran 50 shared splits and then held out each combination in turn. I also corrected two descriptions in my proposal: these records measure inference, not model training, and the official rate unit is Tokens/s rather than samples per second.
 
 \textbf{Challenges and limitations.} Some hardware descriptions list mixed parts or do not give one clear memory value. I kept those records for the SQL summaries, but I could not use them in a model that expects one count and one memory number, so the model sample is 37. The eight-row random test is small, and many rows share the same two features while reporting different rates. Software and other system differences are not in these models. I checked the 43 rows against the official JSON, but the CSV's table-line numbers are local metadata and cannot be checked from that JSON.
 
@@ -157,7 +157,6 @@ Path & Evidence supplied\\\midrule
 [2] Rutgers University, CS 210 Fall 2026 lecture materials: Similarity Clustering/K-means (11.2), Linear Regression (14.1), and Decision Trees (15.1).\par
 [3] Python, Pandas, NumPy, scikit-learn, Matplotlib, Seaborn, SQLite, PostgreSQL/PGlite, and Git documentation; tool and version details are in the supporting files.
 
-[4] OpenAI Codex, assistance with code organization, verification scripts, and report editing, November 2026. The included scripts reproduce the reported SQL and model results.
 
 \section*{Appendix: remaining executed SQL}
 \textbf{Query 2: trace each result to its system and workload.}

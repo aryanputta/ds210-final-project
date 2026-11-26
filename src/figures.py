@@ -6,6 +6,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 import seaborn as sns
 
@@ -102,22 +103,18 @@ def make_figures(data: pd.DataFrame, model_data: pd.DataFrame) -> None:
         linewidth=1.2,
         ax=ax,
     )
-    sns.stripplot(
-        data=data,
-        x="vendor",
-        y="server_throughput",
-        order=["AMD", "NVIDIA"],
-        hue="vendor",
-        palette=colors,
-        dodge=False,
-        jitter=0.16,
-        alpha=0.72,
-        size=5.5,
-        edgecolor="white",
-        linewidth=0.35,
-        legend=False,
-        ax=ax,
-    )
+    rng = np.random.default_rng(42)
+    for position, vendor in enumerate(("AMD", "NVIDIA")):
+        rates = data.loc[data.vendor == vendor, "server_throughput"].to_numpy()
+        ax.scatter(
+            position + rng.uniform(-0.16, 0.16, size=len(rates)),
+            rates,
+            color=colors[vendor],
+            alpha=0.72,
+            s=5.5**2,
+            edgecolors="white",
+            linewidths=0.35,
+        )
     ax.set(
         xlabel="Accelerator vendor",
         ylabel="Reported throughput (Tokens/s)",

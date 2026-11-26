@@ -28,6 +28,7 @@ Result: 12 pytest tests passed; PGlite PostgreSQL validation passed; independent
 - Hardware holdout: six folds with one distinct count/memory combination held out per fold; 37 pooled predictions.
 - Lowest MSE across 50 repeats: decision tree 32, kNN 18, linear 0, training-mean baseline 0.
 - All three regressors have higher pooled MSE than the baseline for unseen hardware combinations.
+- All nine generated figure PNGs had identical SHA-256 hashes across two consecutive pipeline runs in this environment after fixing the vendor plot's dot positions. The hashes are in `outputs/summaries/figure_hashes.sha256`.
 
 ## Independent audit checks
 

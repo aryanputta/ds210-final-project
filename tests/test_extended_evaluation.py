@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 from sklearn.metrics import mean_squared_error, r2_score
 
-from src.evaluate_models import METHODS, SEEDS
+from src.model_methods import METHODS, SEEDS
 
 ROOT = Path(__file__).resolve().parents[1]
 SUMMARIES = ROOT / "outputs/summaries"

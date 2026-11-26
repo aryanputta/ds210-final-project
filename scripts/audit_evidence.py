@@ -10,12 +10,12 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import pandas as pd
-
-from scripts.verify_upstream import UPSTREAM, verify_records
+from scripts.verify_upstream import UPSTREAM, verify_records  # noqa: E402
 
 SOURCE = ROOT / "data/raw/mlperf_v5_1_llama2_70b_99_server.csv"
 DB = ROOT / "outputs/cs210_mlperf.sqlite"

@@ -4,14 +4,13 @@ from __future__ import annotations
 
 import json
 
-import numpy as np
 import pandas as pd
 from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
 
-from .paths import FIGURES, SUMMARIES
-from .model_methods import FEATURES, METHODS, SEEDS, feature_key, score_split
 from .evaluation_figures import make_figures
+from .model_methods import FEATURES, METHODS, SEEDS, feature_key, score_split
+from .paths import FIGURES, SUMMARIES
 
 
 def evaluate(data: pd.DataFrame) -> dict:

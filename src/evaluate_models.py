@@ -8,7 +8,6 @@ import pandas as pd
 
 if __package__:
     from .model_evaluation import evaluate
-    from .model_methods import METHODS, SEEDS
     from .paths import ROOT
 else:
     import sys
@@ -16,7 +15,6 @@ else:
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from src.model_evaluation import evaluate
-    from src.model_methods import METHODS, SEEDS
     from src.paths import ROOT
 
 DATA = ROOT / "data/processed/model_records.csv"

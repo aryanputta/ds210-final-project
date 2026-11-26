@@ -6,7 +6,7 @@ import sqlite3
 
 import pandas as pd
 
-from .paths import ROOT, OUTPUTS
+from .paths import OUTPUTS, ROOT
 
 
 def load_sqlite(data: pd.DataFrame) -> None:

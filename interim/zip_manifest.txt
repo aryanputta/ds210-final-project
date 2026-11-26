@@ -9,7 +9,6 @@ data/raw/official/download_manifest.json
 data/raw/official/mlperf_v5_1_llama2_70b_99_server.csv
 data/raw/official/source_verification.json
 data/raw/official/summary_results.json
-interim/CANVAS_SUBMISSION_GUIDE.md
 interim/INTERIM_REPORT.pdf
 interim/INTERIM_REPORT.tex
 interim/PACKAGE_CONTENTS.md
@@ -39,6 +38,7 @@ outputs/figures/throughput_distribution_by_vendor.png
 outputs/summaries/cleaning_counts.json
 outputs/summaries/evidence_audit.json
 outputs/summaries/extended_model_evaluation.json
+outputs/summaries/figure_hashes.sha256
 outputs/summaries/four_method_fixed_test_predictions.csv
 outputs/summaries/hardware_feature_collision.csv
 outputs/summaries/hardware_held_out_predictions.csv
@@ -58,8 +58,6 @@ outputs/summaries/vendor_throughput_summary.csv
 postgres_validation/package-lock.json
 postgres_validation/package.json
 postgres_validation/validate.mjs
-proposal/CS210_Project_Proposal.pdf
-proposal/CS210_Project_Proposal.tex
 proposal/Submitted_Proposal.pdf
 requirements.txt
 scripts/audit_evidence.py
