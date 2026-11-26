@@ -1,0 +1,196 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,tabularx,graphicx,float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\file}[1]{\texttt{#1}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Auditing AI Benchmark Data for System Comparisons}\par
+{\normalsize Interim project report}\par
+CS 210 Data Management in Data Science, Fall 2026\par
+Individual project: Aryan Putta, Rutgers University
+\end{center}
+
+\section*{1. Project progress}
+\textbf{Objective.} In my proposal, I asked whether SQL and data analysis could show if public benchmark records have enough hardware detail to compare AI systems. I also wanted to see whether those details could predict throughput. I kept the study on one MLPerf Inference v5.1 test: Llama 2 70B, Server scenario, and the 99\% accuracy target. The official source records throughput in tokens per second (Tokens/s). These are measurements of inference systems, not data about how the model was trained.
+
+\textbf{Completed.} I verified and retained 43 submissions (16 AMD, 27 NVIDIA), cleaned the records in Python, and loaded them into a three-table SQLite database. I wrote the SQLite and PostgreSQL schemas, ran the SQL queries, and checked the SQL summaries against Pandas. I made nine figures and implemented K-means, linear regression, a decision tree, k-nearest-neighbors (kNN) regression, and a training-mean baseline. The model comparison uses one fixed split, 50 repeated splits, and six tests that hold out whole hardware configurations. The source check, 12 automated tests, and PostgreSQL/PGlite validation pass.
+
+\textbf{Still in progress.} The random-split results looked promising, but the new-hardware test gave a different answer. I am looking more closely at which system details are missing from my two model features and whether the official records have enough information to test them.
+
+\section*{2. Database (SQL) implementation}
+\textbf{Schema and relationships.} I separated the benchmark test, the systems, and the measured results. \file{workload} stores the model, Server scenario, accuracy target, release, and Tokens/s unit once. \file{system} stores each distinct system name, vendor, accelerator description, count, and memory per accelerator. \file{submission} stores a result, its submitter, and foreign keys to one workload and one system. The database I built contains 1 workload, 41 systems, and 43 submissions. Two submissions can point to the same system, while each submission has one result. Count and memory can be \file{NULL} when the hardware description is unclear. The pipeline executes \file{sql/schema\_sqlite.sql}; \file{sql/schema.sql} supplies the PostgreSQL version.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.47\linewidth]{../outputs/figures/database_schema.png}
+\caption{Implemented three-table schema. Each submission links to one workload and one system.}
+\end{figure}
+
+\textbf{Implemented schema (SQLite).} The complete script is included in the ZIP; its table definitions are reproduced here.
+{\footnotesize\begin{verbatim}
+CREATE TABLE workload (
+  workload_id INTEGER PRIMARY KEY, model_name TEXT NOT NULL,
+  scenario TEXT NOT NULL, accuracy_target TEXT NOT NULL,
+  source_release TEXT NOT NULL, throughput_unit TEXT NOT NULL
+);
+CREATE TABLE system (
+  system_id TEXT PRIMARY KEY, system_name TEXT NOT NULL,
+  vendor TEXT NOT NULL CHECK (vendor IN ('AMD', 'NVIDIA')),
+  accelerator_description TEXT NOT NULL, accelerator_count INTEGER,
+  memory_gb_per_accelerator INTEGER, source_reference TEXT NOT NULL
+);
+CREATE TABLE submission (
+  submission_id TEXT PRIMARY KEY,
+  workload_id INTEGER NOT NULL REFERENCES workload(workload_id),
+  system_id TEXT NOT NULL REFERENCES system(system_id),
+  submitter TEXT NOT NULL,
+  throughput REAL NOT NULL CHECK (throughput >= 0),
+  source_line INTEGER NOT NULL
+);
+\end{verbatim}}
+
+\textbf{Query 1: vendor comparison.} I joined the three tables so that each rate stays tied to its system and the same workload. The query counts submissions and calculates the mean, minimum, and maximum Tokens/s for each vendor. It is in \file{sql/analysis\_queries.sql}.
+{\footnotesize\begin{verbatim}
+SELECT s.vendor, COUNT(*) AS submission_count,
+       AVG(b.throughput) AS average_throughput,
+       MIN(b.throughput) AS minimum_throughput,
+       MAX(b.throughput) AS maximum_throughput
+FROM submission AS b
+JOIN system AS s ON s.system_id = b.system_id
+JOIN workload AS w ON w.workload_id = b.workload_id
+WHERE w.model_name = 'Llama 2 70B'
+  AND w.scenario = 'Server' AND w.accuracy_target = '99%'
+GROUP BY s.vendor ORDER BY s.vendor;
+\end{verbatim}}
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Vendor & Rows & Mean & Minimum & Maximum\\\midrule
+AMD & 16 & 43,098.85 & 24,532.70 & 153,076.00\\
+NVIDIA & 27 & 63,629.27 & 13,736.10 & 122,274.00\\\bottomrule
+\end{tabular}\end{center}
+NVIDIA's mean is higher in these submitted records, but its systems also differ in configuration. I cannot attribute the difference to the vendor alone. The unit is Tokens/s for all 43 selected upstream records.
+
+\textbf{Query 2: result trace.} The second query lists each submission ID with its submitter, workload, system, accelerator description, and rate. It returns all 43 rows. This is the query I use when I need to inspect one reported result rather than only a vendor average. The \file{source\_line} value is local table metadata retained in the CSV.
+
+\textbf{Query 3: integrity and reconciliation.} \file{sql/validation\_queries.sql} checks foreign keys, the number of joined submissions, the workload filter, and vendor counts and means. I ran it and got zero foreign-key violations, 43 joined rows, one workload group, and two vendor groups. The SQL and Pandas vendor means agree to two decimal places. PGlite also loaded the PostgreSQL schema and rejected a deliberately invalid foreign key. The separate evidence audit passed 22 checks, including recalculation of 200 repeated-split model scores.
+
+\textbf{Storage and management.} I keep the pinned official JSON and the 43-row CSV in \file{data/raw/}. The pipeline leaves those inputs in place, writes cleaned and model-ready CSVs to \file{data/processed/}, rebuilds \file{outputs/cs210\_mlperf.sqlite}, and saves query and model outputs under \file{outputs/summaries/}. Primary keys reject repeated IDs; foreign keys keep submissions linked to stored systems and workloads; checks restrict vendor names and nonnegative rates. I leave ambiguous count or memory values blank instead of making them up.
+
+\section*{3. Data science and machine learning progress}
+\textbf{Collection and preprocessing.} I took the Llama 2 70B, Server, 99\% records from the official MLCommons v5.1 summary [1]. The pinned JSON has 1,448 records; 43 meet my filter for this workload and AMD or NVIDIA accelerators. I compared those 43 with the local CSV by ID, submitter, system, accelerator, vendor, and reported rate. Every rate matches. Two official system names have trailing spaces, which I trimmed for the comparison. The source confirms Tokens/s. The CSV's table-line numbers are local metadata and are absent from the JSON.
+
+I used Pandas to check IDs, convert the rate to a number, and parse a trailing \file{x N} as accelerator count and \file{N GB} as memory per accelerator. There were no duplicate IDs to remove. I flagged descriptions that mix accelerator types and left unclear specifications blank. All 43 records stay in SQL and descriptive plots. I left two mixed configurations and four records without one parseable memory value out of the model table, leaving 37 rows. I did not fill in missing values with guesses.
+
+\begin{center}\begin{tabular}{lr}\toprule Stage or check & Rows\\\midrule
+Source and unique IDs & 43\\
+Descriptive SQL/Pandas sample & 43\\
+Mixed configurations excluded from modeling & 2\\
+Unparseable memory excluded from modeling & 4\\
+Complete modeling sample & 37\\\bottomrule
+\end{tabular}\end{center}
+\file{src/run\_project.py} cleans, loads, analyzes, and plots. \file{src/evaluate\_models.py} runs the additional paired and configuration-held-out evaluations. The ZIP includes both full Python files, row-level predictions, split assignments, tests, and the independent audit receipt.
+
+\textbf{Descriptive analysis and clustering.} The vendor summaries show that the 43 submitted rates vary widely, including within each vendor. The plots compare submission coverage, rate distributions, and throughput against hardware features. K-means uses standardized accelerator count and memory, without throughput as a training label. Its three groups contain 9, 27, and 1 records. I use those groups to describe the hardware in this small sample. The one-record group and the choice of three groups limit what I can infer from clustering.
+
+\textbf{Prediction setup.} I used three regression models to predict Tokens/s from accelerator count and memory per accelerator. Linear regression fits one straight-line relationship. The decision tree makes feature-based splits, with depth limited to 3 and at least 2 records in a leaf. kNN predicts from the three closest training records after scaling the two features; its scaler is fit on training rows only. A fourth method predicts the training-set mean for every test record. This baseline tells me whether the models improve on a simple constant guess.
+
+\textbf{Fixed test on the same eight rows.} I trained all four methods on the same 29 rows and tested them on the same 8 rows, using seed 42. The scores below come from saved row-level predictions. Lower mean squared error (MSE) is better. $R^2$ measures fit against a constant test-mean reference; a negative value is worse than that reference.
+\begin{center}\begin{tabular}{lrr}\toprule
+Method & MSE & $R^2$\\\midrule
+Linear regression & 811,831,728.10 & -0.546\\
+Decision tree & 88,683,601.02 & 0.831\\
+kNN regression & 123,363,528.91 & 0.765\\
+Training-mean baseline & 718,904,134.28 & -0.369\\\bottomrule
+\end{tabular}\end{center}
+The tree has the lowest error here, followed by kNN. Linear regression is worse than the training-mean baseline on this split. That tells me one straight-line rule does not fit these eight test results well. The tree and kNN can use nearby or repeated hardware patterns, but every test count/memory combination already appears in training. This test does not show how they handle a new configuration. MSE is measured in squared Tokens/s.
+
+\textbf{Repeated paired tests.} I reran the 29/8 split for seeds 0--49. Within each seed, all four methods receive the identical train and test IDs. The 50 splits reuse the same 37 source rows, so they show split sensitivity, not 50 independent datasets. Row-level predictions, assignments, and all 200 scores are saved. Median test results and lowest-MSE counts are:
+\begin{center}\begin{tabular}{lrrr}\toprule
+Method & Median MSE & Median $R^2$ & Lowest MSE, /50\\\midrule
+Linear regression & 1,031,635,677 & -0.133 & 0\\
+Decision tree & 88,316,140 & 0.904 & 32\\
+kNN regression & 165,170,346 & 0.782 & 18\\
+Training-mean baseline & 1,040,525,724 & -0.085 & 0\\\bottomrule
+\end{tabular}\end{center}
+The tree has the lowest MSE on 32 splits and kNN on 18. Linear regression and the mean baseline do not win any of these splits. The median scores also favor the tree, but the winners change when I change which eight records are held out. All 50 tests reuse the same 37 source rows, so this checks sensitivity to the split rather than performance on 50 independent datasets. Figure 3 shows the spread in MSE.
+
+\textbf{Unseen hardware configurations.} Six distinct count/memory combinations exist in the 37 modeling rows. I held out one combination at a time, trained on the other five, and pooled predictions for all 37 rows. This tests a different question from random row splits:
+\begin{center}\begin{tabular}{lrr}\toprule
+Method & Held-out MSE & Pooled $R^2$\\\midrule
+Linear regression & 2,430,781,645 & -1.301\\
+Decision tree & 2,555,659,654 & -1.419\\
+kNN regression & 3,237,309,074 & -2.064\\
+Training-mean baseline & 1,736,782,628 & -0.644\\\bottomrule
+\end{tabular}\end{center}
+The result changes when I hold out an entire hardware combination. Linear regression's pooled MSE rises to 2.43 billion, the tree's to 2.56 billion, and kNN's to 3.24 billion. The mean baseline is lower at 1.74 billion. None of the three models improves on that baseline in this harder test. I pooled one prediction per row across six folds; I do not report $R^2$ for each fold because one combination has only one row.
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.59\linewidth]{../outputs/figures/same_feature_throughput_range.png}
+\caption{Observed throughput ranges for identical count/memory features. Two 8x80GB submissions differ by 61,172.7 Tokens/s.}
+\end{figure}
+
+\textbf{What I learned.} SQL gives me a traceable comparison of all 43 results, and 37 have the two hardware numbers needed for these models. But the prediction answer depends on the test. The tree and kNN do well on many random splits with familiar configurations. They fail to beat a constant guess when the configuration is unseen. Figure 2 shows one reason: two submissions with the same 8 accelerators and 80 GB per accelerator differ by 61,172.7 Tokens/s. Count and memory do not capture all the system or software differences that matter. The vendor summaries describe these submissions; they do not prove that vendor caused the rate difference.
+
+\section*{4. Changes, challenges, and completion plan}
+\textbf{Changes since proposal.} I built the SQL tables, linear regression, decision tree, and K-means analysis that I planned. I then added kNN as a third prediction model. At first, I compared the models on one 29/8 split. Once I saw that the 37 model rows contain only six count/memory combinations, I ran 50 shared splits and then held out each combination in turn. I also corrected two descriptions in my proposal: these records measure inference, not model training, and the official rate unit is Tokens/s rather than samples per second. I am still asking the same question about what the benchmark records can tell me.
+
+\textbf{Challenges and limitations.} Some hardware descriptions list mixed parts or do not give one clear memory value. I kept those records for the SQL summaries, but I could not use them in a model that expects one count and one memory number, so the model sample is 37. The eight-row random test is small, and many rows share the same two features while reporting different rates. Software and other system differences are not in these models. I checked the 43 rows against the official JSON, but the CSV's table-line numbers are local metadata and cannot be checked from that JSON.
+
+\textbf{Remaining work before final submission.} I will inspect whether the official records contain usable software or system fields that explain the large rate differences between rows with the same count and memory. If those fields are incomplete, I will keep the conclusion narrow and show that the current models do not generalize to unseen combinations. I will rerun the source, SQL, and model checks after any change and use those results in the final report.
+
+\section*{5. Supporting files in the ZIP}
+\begin{tabularx}{\linewidth}{lX}\toprule
+Path & Evidence supplied\\\midrule
+\file{sql/schema\_sqlite.sql}, \file{sql/schema.sql} & Executable SQLite and PostgreSQL table definitions\\
+\file{sql/analysis\_queries.sql}, \file{sql/validation\_queries.sql} & Vendor, trace, join, and integrity queries\\
+\file{src/run\_project.py}, \file{src/evaluate\_models.py}, \file{tests/} & Cleaning, database load, paired and held-out models, tests\\
+\file{data/raw/}, \file{data/processed/} & Pinned official JSON, 43-row verified slice, cleaned and model-ready records\\
+\file{outputs/cs210\_mlperf.sqlite}, \file{outputs/} & Built database, figures, summaries, metrics, checks\\
+\file{scripts/}, \file{requirements.txt}, \file{README.md} & Rebuild scripts, independent audit, validation instructions\\\bottomrule
+\end{tabularx}
+
+\section*{References}
+[1] MLCommons, \emph{MLPerf Inference v5.1 Results}, \href{https://docs.mlcommons.org/inference_results_v5.1/}{comparison table} and \href{https://github.com/mlcommons/inference_results_v5.1}{results archive}.\par
+[2] Rutgers University, CS 210 Fall 2026 lecture materials: Similarity Clustering/K-means (11.2), Linear Regression (14.1), and Decision Trees (15.1).\par
+[3] Python, Pandas, NumPy, scikit-learn, Matplotlib, Seaborn, SQLite, PostgreSQL/PGlite, and Git documentation; tool and version details are in the supporting files.
+
+\section*{Appendix: remaining executed SQL}
+\textbf{Query 2: trace each result to its system and workload.}
+{\footnotesize\begin{verbatim}
+SELECT b.submission_id, b.submitter, w.model_name, w.scenario,
+       w.accuracy_target, s.system_name, s.vendor,
+       s.accelerator_description, b.throughput
+FROM submission AS b
+JOIN workload AS w ON w.workload_id = b.workload_id
+JOIN system AS s ON s.system_id = b.system_id
+ORDER BY b.submission_id;
+\end{verbatim}}
+\textbf{Query 3: verify relational links.} The reconciliation query is in \file{sql/validation\_queries.sql}.
+{\footnotesize\begin{verbatim}
+PRAGMA foreign_key_check;  -- no rows returned
+SELECT COUNT(*) AS joined_submission_count
+FROM submission AS b
+JOIN workload AS w ON w.workload_id = b.workload_id
+JOIN system AS s ON s.system_id = b.system_id;
+-- joined_submission_count = 43
+\end{verbatim}}
+
+\clearpage
+\section*{Additional plots from the executed analysis}
+Figure 3 shows why I ran more than one train/test split. Figure 4 shows the spread in actual submitted rates, and Figure 5 shows how rates vary at recorded memory values. The full image files and the row-level data behind them are in the ZIP.
+\begin{figure}[H]
+\centering\includegraphics[width=0.58\linewidth]{../outputs/figures/repeated_model_comparison.png}
+\caption{MSE across 50 shared 29/8 train/test splits. Every method uses the same test rows within each split. Lower is better.}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=0.48\linewidth]{../outputs/figures/throughput_distribution_by_vendor.png}
+\caption{Descriptive throughput distributions for all 43 official records. The source includes different complete systems, so these distributions do not identify a vendor effect.}
+\end{figure}
+\begin{figure}[H]
+\centering\includegraphics[width=0.48\linewidth]{../outputs/figures/throughput_by_memory.png}
+\caption{Throughput and parsed memory per accelerator for the 37 complete modeling rows. A memory value alone does not determine the observed rate.}
+\end{figure}
+\end{document}

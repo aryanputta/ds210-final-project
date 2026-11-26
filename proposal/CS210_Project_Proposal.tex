@@ -1,0 +1,88 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.58in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\tabcolsep}{4pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{3.5pt}{1.5pt}{\normalfont\small\bfseries}}
+\makeatother
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\Large\bfseries Auditing AI Benchmark Data for System Comparisons}\\[2pt]
+{\normalsize CS 210 Data Management in Data Science \hspace{1em} Fall 2026}\\[4pt]
+{\small Individual project by Aryan Putta \hspace{1em} Rutgers University}\\[1pt]
+{\footnotesize Revised working draft: verify and rewrite before submission}
+\end{center}
+\vspace{-5pt}
+
+\section*{Project question and motivation}
+I got interested in AI inference after my first internship, as AI became a bigger part of my daily life. I realized AI is more than an answer sheet. Its results also depend on the data used to train a model and the systems that run it. Since this class is about data and datasets, I want to use what we learned to check what benchmark records tell us about those systems. I will organize the records, see which details are present, and study how they relate to samples processed per second. I compare submitted systems, so I can show patterns but not prove what caused them.
+
+My research question is how SQL and data analysis can show whether public benchmark records have enough hardware details to compare AI systems. I will also test whether machine learning can use those details to predict samples processed per second on the same language model task.
+
+AI is now being used in more parts of business. Stanford’s 2026 AI Index says 88\% of surveyed organizations used AI in at least one area in 2025 [7]. Gartner expects companies to spend \$2.4 trillion on AI infrastructure in 2027. That is 53\% more than in 2026 [8]. I picked this project because AI systems use a lot of computing power, and companies need to know what they are getting from it. This project also lets me use what we have learned in CS 210. I will use SQL tables and joins to organize the data. I will use Pandas to clean and study it. Then I will make charts to show what I find. That can help teams compare systems running the same test.
+
+\section*{Data management approach}
+To organize everything, I will clean the data with Pandas and put it in three SQL tables called workload, system, and submission. Workload describes the model, test, accuracy target, source version, and rate unit. System has the name, vendor, accelerator details, and memory per accelerator. Submission stores each result and connects it to a workload and system. Each table has its own primary key. The submission table uses workload ID and system ID as foreign keys. With these tables joined, I can select the Llama 2 70B Server test at the standard 99 percent accuracy target and find the average sample rate by vendor. SQLite makes sense for this project because I can run it on my computer. I will include a PostgreSQL schema too.
+
+Python will run the steps in the same order each time. Pandas is for cleaning and summarizing the records. The SQL tables keep the test, system, and result connected. For charts, I will use Matplotlib and Seaborn. Scikit learn has the clustering and prediction tools I need. I will track code changes with Git.
+
+\section*{Data and methods}
+My source is the public MLPerf Inference v5.1 results from MLCommons [2]. Reference [2] links to the official comparison table and results archive. I will use a filtered copy of the table and focus on Llama 2 70B in the Server scenario. Every system uses the same standard 99 percent accuracy target, which keeps the test conditions consistent. The rate is measured in samples per second. There are 43 results from AMD and NVIDIA systems. Thirty-seven have clear accelerator count and memory details. Of those, 36 list eight accelerators and one lists four. I count only six hardware combinations when I compare accelerator count and memory. That is why I will treat the machine learning part as an early exploration. The models will use the 37 records with complete details. The basic comparison will use all 43. I will leave missing details blank instead of guessing. I am leaving out the OpenMLPerf copy because it has older results [3]. A regular computer is enough to run the analysis. I do not need an AMD or NVIDIA GPU.
+
+Pandas will help me count records at each cleaning stage and find missing or duplicate values and unparseable hardware details. Unknown specifications will stay blank. I will check that each submission links to a valid workload and system, and keep memory per accelerator separate from total system memory.
+
+\section*{Importance and related work}
+One problem is that benchmark results are hard to compare when the system details are spread across different records. Engineers need clear results when they are choosing or tuning hardware for AI services. Putting each result together with its test and system details will make the comparison easier to check and repeat. That could help teams understand their options before they choose a system. I am comparing complete submitted systems, so the results cannot show that the vendor alone caused a difference.
+
+MLPerf gives people shared tests for comparing AI systems. Kwon et al. introduce PagedAttention to manage memory when serving language models [4]. Agrawal et al. study scheduling to balance processing speed and response time [5]. Both improve model serving; my project checks whether benchmark records contain enough consistent system detail to compare results and predict processing rate.
+
+The pipeline will clean the source, load SQL tables, and verify valid links and matching SQL/Pandas vendor summaries.
+
+\newpage
+\section*{Analysis and evaluation}
+Tools: Python, Pandas, NumPy, SQL, SQLite, PostgreSQL, Matplotlib, Seaborn, scikit-learn, and Git [9].
+
+SQL joins and Pandas will summarize throughput by vendor and plot it against accelerator count and memory. These results may inform system choices, but varying hardware and software configurations prevent attributing a throughput difference to vendor alone.
+
+I chose three methods covered in class for different purposes. Linear regression and a decision tree regressor will both predict samples processed per second from accelerator count and memory per accelerator. K-means will group systems by those hardware details without using throughput as a label. K-means is not a third prediction competitor, so I will compare its cluster summaries separately. I will compare prediction errors only between the two regression models and a simple training-mean baseline.
+
+Linear regression gives a simple relationship that is easier to interpret, but may miss thresholds or other nonlinear patterns. A decision tree can represent such patterns as feature-based splits, but with only 37 records it may overfit and its results may depend on the split. I will use the same 80\% training and 20\% test records, features, and seed (42) for both regressors. I will report mean squared error and R squared [6]. The baseline predicts the training-set average for every test record. All four test feature combinations also appear in training, so this checks new results with familiar hardware combinations, not unseen configurations. With about eight test records, scores may change under another split and will be treated as exploratory.
+
+For K-means, I will scale accelerator count and memory because they use different units, start with three groups, and report group sizes and average throughput. Results will be sensitive to scaling and the chosen group count, so I will describe them as an exploratory summary rather than evidence that one system is better. I selected these methods over hierarchical clustering because K-means was covered in class and gives a compact grouping for this small dataset; I selected a decision tree over more advanced ensembles to keep the prediction comparison within the class methods [6].
+
+I will report AMD and NVIDIA summaries separately, count rows at each cleaning step, flag missing, duplicate, and unparseable fields, check table links, and reconcile SQL with Pandas. I will show cluster sizes and compare regression scores with the training-mean baseline.
+
+\section*{Planned figures}
+I will include a diagram of the SQL tables. My charts will show the rates by vendor and how they relate to the hardware. I will also show the clusters in a plot.
+
+\section*{Implementation and success criteria}
+I will load all 43 cleaned records into SQLite. Python checks will count the rows, find duplicate IDs, and test the table links. I will check that all 43 source records are there, no submission IDs are repeated, and every submission points to a valid test and system. Thirty-seven records, about 86 percent, have the hardware details needed for modeling. I will explain why the other six are left out.
+
+The SQL and Pandas vendor counts and average rates should match to two decimal places. I also want to rebuild the database, summary tables, charts, and model results from the source data. For both regressors, I will use the same 29 training and eight test records, with seed 42, and compare mean squared error and R squared with the training-mean baseline. I will report K-means group sizes and summaries separately because clustering does not predict throughput. These checks will help me see whether the data and pipeline work as planned. I will explain what I learned from the comparison and how the small test set limits what I can conclude.
+
+Milestones
+I will submit the proposal by November 18. I will submit the code and database schema by November 30. I will submit the final report and results by December 8.
+
+\section*{References}
+\footnotesize
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item Ghai, Parul. \emph{CS 210 Data Management in Data Science Project Guidelines}. Fall 2026. Course handout.
+\item MLCommons. \emph{MLPerf Inference v5.1 Results}. Public results archive and comparison table. Apache License 2.0. \href{https://github.com/mlcommons/inference_results_v5.1}{Results archive} and \href{https://docs.mlcommons.org/inference_results_v5.1/}{comparison table}.
+\item Fursin, G. et al. \emph{OpenMLPerf dataset}. Apache License 2.0. \href{https://huggingface.co/datasets/ctuning/OpenMLPerf}{Dataset page}.
+\item Kwon, W. et al. ``Efficient Memory Management for Large Language Model Serving with PagedAttention.'' Proceedings of SOSP, 2023. \href{https://arxiv.org/abs/2309.06180}{Paper}.
+\item Agrawal, A. et al. ``Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve.'' 2024. \href{https://arxiv.org/abs/2403.02310}{Paper}.
+\item Rutgers University. CS 210 Fall 2026 lecture materials: Linear Regression (14.1), Decision Trees (15.1), and Similarity Clustering/K-means (11.2).
+\item Stanford HAI. \emph{AI Index Report 2026, Economy}. Organizational AI use in 2025. \href{https://hai.stanford.edu/ai-index/2026-ai-index-report/economy}{Report}.
+\item Gartner. AI infrastructure spending forecast for 2027. November 12, 2026. \href{https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027}{Press release}.
+\item Official documentation for tools used: \href{https://docs.python.org/3/}{Python}, \href{https://pandas.pydata.org/docs/}{Pandas}, \href{https://numpy.org/doc/}{NumPy}, \href{https://scikit-learn.org/stable/}{scikit-learn}, \href{https://sqlite.org/docs.html}{SQLite}, \href{https://www.postgresql.org/docs/}{PostgreSQL}, \href{https://matplotlib.org/stable/}{Matplotlib}, \href{https://seaborn.pydata.org/}{Seaborn}, and \href{https://git-scm.com/doc}{Git}.
+\end{enumerate}
+\end{document}

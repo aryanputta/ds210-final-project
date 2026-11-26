@@ -1,0 +1,390 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.sse4_2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx1_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx2_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.bmi1'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.bmi2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512f'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512cd'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512dq'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512bw'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512vl'. Detail: [errno 1] Operation not permitted
+{
+  "passed": true,
+  "upstream_url": "https://github.com/mlcommons/inference_results_v5.1/blob/main/summary_results.json",
+  "upstream_blob_sha1": "dec222fe778b3b607a2f827d323e258964159742",
+  "upstream_sha256": "68c19b46cf5a87f535beae81154d61c3d981fe850ae3d09af530c769b6e0cc68",
+  "source_records": 1448,
+  "selected_records": 43,
+  "snapshot_records": 43,
+  "filter": {
+    "model": "llama2-70b-99",
+    "scenario": "Server",
+    "unit": "Tokens/s",
+    "suite": "datacenter",
+    "category": "closed",
+    "availability": "available",
+    "accelerator_vendors": [
+      "AMD",
+      "NVIDIA"
+    ]
+  },
+  "missing_snapshot_ids": [],
+  "additional_upstream_ids": [],
+  "field_mismatches": {
+    "system_name": [],
+    "submitter": [],
+    "accelerator_description": [],
+    "vendor": [],
+    "server_throughput": []
+  },
+  "system_name_trailing_whitespace_normalized_ids": [
+    "5.1-0002",
+    "5.1-0070"
+  ],
+  "not_in_upstream_json": [
+    "official_table_line"
+  ]
+}
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.sse4_2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx1_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx2_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.bmi1'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.bmi2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512f'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512cd'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512dq'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512bw'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512vl'. Detail: [errno 1] Operation not permitted
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/joblib/externals/loky/backend/context.py:131: UserWarning: Could not find the number of physical cores for the following reason:
+invalid literal for int() with base 10: ''
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/joblib/externals/loky/backend/context.py", line 249, in _count_physical_cores
+    cpu_count_physical = _count_physical_cores_darwin()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/joblib/externals/loky/backend/context.py", line 318, in _count_physical_cores_darwin
+    return int(cpu_info)
+{
+  "cleaning": {
+    "source_rows": 43,
+    "unique_submission_rows": 43,
+    "duplicate_rows_removed": 0,
+    "descriptive_rows": 43,
+    "model_rows": 37,
+    "mixed_or_unparsed_excluded_from_models": 6,
+    "mixed_configuration_rows": 2,
+    "missing_accelerator_count_rows": 0,
+    "missing_memory_rows": 4,
+    "unparseable_hardware_rows": 4,
+    "vendor_rows": {
+      "AMD": 16,
+      "NVIDIA": 27
+    },
+    "model_vendor_rows": {
+      "AMD": 14,
+      "NVIDIA": 23
+    }
+  },
+  "metrics": {
+    "target": "server_throughput_tokens_per_second",
+    "features": [
+      "accelerator_count",
+      "memory_gb_per_accelerator"
+    ],
+    "split": "80% train / 20% test; random_state=42",
+    "train_rows": 29,
+    "test_rows": 8,
+    "mse": 811831728.1004057,
+    "r_squared": -0.5458576305001779,
+    "coefficients": {
+      "accelerator_count": 13422.486377953313,
+      "memory_gb_per_accelerator": -217.48270198643885
+    },
+    "intercept": -9288.784531725403,
+    "limitation": "Records are benchmark submissions, not controlled experiments; software and system differences are not modeled."
+  },
+  "checks": {
+    "input_unique_submissions": true,
+    "foreign_keys_and_join": true,
+    "sql_pandas_vendor_counts_match": true,
+    "sql_pandas_vendor_summary_match": true,
+    "all_records_joined": true,
+    "sql_vendor_counts": {
+      "AMD": 16,
+      "NVIDIA": 27
+    },
+    "pandas_vendor_counts": {
+      "AMD": 16,
+      "NVIDIA": 27
+    }
+  }
+}
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.sse4_2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx1_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx2_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.bmi1'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.bmi2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512f'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512cd'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512dq'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512bw'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512vl'. Detail: [errno 1] Operation not permitted
+{
+  "fixed_scores": {
+    "linear_regression": {
+      "mse": 811831728.1004057,
+      "r_squared": -0.5458576305001779
+    },
+    "decision_tree": {
+      "mse": 88683601.02423708,
+      "r_squared": 0.8311322203871847
+    },
+    "knn_regression": {
+      "mse": 123363528.9088889,
+      "r_squared": 0.7650960834759966
+    },
+    "training_mean_baseline": {
+      "mse": 718904134.2792832,
+      "r_squared": -0.36890860889870036
+    }
+  },
+  "repeated_summary": {
+    "linear_regression": {
+      "median_mse": 1031635677.2234147,
+      "q1_mse": 902239606.6197245,
+      "q3_mse": 1214643854.080703,
+      "median_r_squared": -0.1332163104258517,
+      "negative_r_squared_runs": 37,
+      "lowest_mse_runs": 0
+    },
+    "decision_tree": {
+      "median_mse": 88316140.45763798,
+      "q1_mse": 63145333.44689736,
+      "q3_mse": 178266564.5821643,
+      "median_r_squared": 0.9039095937654721,
+      "negative_r_squared_runs": 1,
+      "lowest_mse_runs": 32
+    },
+    "knn_regression": {
+      "median_mse": 165170345.73999995,
+      "q1_mse": 77541210.65524304,
+      "q3_mse": 481486555.7465972,
+      "median_r_squared": 0.781674874435784,
+      "negative_r_squared_runs": 1,
+      "lowest_mse_runs": 18
+    },
+    "training_mean_baseline": {
+      "median_mse": 1040525724.4468466,
+      "q1_mse": 891372930.1176597,
+      "q3_mse": 1191079987.9549441,
+      "median_r_squared": -0.08478637628670227,
+      "negative_r_squared_runs": 50,
+      "lowest_mse_runs": 0
+    }
+  },
+  "hardware_held_out": {
+    "folds": 6,
+    "held_out_combo_per_fold": true,
+    "scores": {
+      "linear_regression": {
+        "mse": 2430781645.187011,
+        "r_squared": -1.3007128719799366
+      },
+      "decision_tree": {
+        "mse": 2555659654.0969615,
+        "r_squared": -1.4189087794960331
+      },
+      "knn_regression": {
+        "mse": 3237309074.1917415,
+        "r_squared": -2.0640837988544933
+      },
+      "training_mean_baseline": {
+        "mse": 1736782627.9196217,
+        "r_squared": -0.643849070441042
+      }
+    }
+  }
+}
+............                                                             [100%]
+12 passed in 8.90s
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.sse4_2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx1_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx2_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.bmi1'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.bmi2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512f'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512cd'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512dq'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512bw'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512vl'. Detail: [errno 1] Operation not permitted
+{
+  "engine": "PGlite 0.5.4 (PostgreSQL compiled to WebAssembly)",
+  "counts": {
+    "workloads": 1,
+    "systems": 41,
+    "submissions": 43
+  },
+  "summary": [
+    {
+      "vendor": "AMD",
+      "count": 16,
+      "mean": 43098.85000000001,
+      "min": 24532.7,
+      "max": 153076
+    },
+    {
+      "vendor": "NVIDIA",
+      "count": 27,
+      "mean": 63629.270370370374,
+      "min": 13736.1,
+      "max": 122274
+    }
+  ],
+  "invalid_foreign_key_rejected": true,
+  "passed": true,
+  "errors": []
+}
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.sse4_2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx1_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx2_0'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.bmi1'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.bmi2'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512f'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512cd'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512dq'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512bw'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:239: IOError: sysctlbyname failed for 'hw.optional.avx512vl'. Detail: [errno 1] Operation not permitted
+{
+  "passed": true,
+  "checks": {
+    "source_ids_unique": true,
+    "source_line_values_unique": true,
+    "official_source_blob_and_all_43_rows_match": true,
+    "official_source_unit_tokens_per_second": true,
+    "database_ids_equal_source": true,
+    "all_database_fields_equal_source": true,
+    "foreign_keys_valid": true,
+    "full_join": true,
+    "workload_filter": true,
+    "database_unit_matches_official_source": true,
+    "analysis_query_matches_independent_csv_summary": true,
+    "trace_query_returns_every_source_id": true,
+    "model_rows_are_source_subset": true,
+    "split_partitions_model_rows": true,
+    "linear_regression_metrics_recalculated": true,
+    "decision_tree_metrics_recalculated": true,
+    "training_mean_baseline_metrics_recalculated": true,
+    "baseline_uses_training_mean": true,
+    "source_hash_matches_brain_manifest": true,
+    "fifty_shared_splits_and_all_200_scores_recalculated": true,
+    "six_hardware_holdouts_and_scores_recalculated": true,
+    "fixed_third_model_uses_same_test_ids": true
+  },
+  "source_csv_sha256": "79c6b1565f943e1e24992054ba4e6f3e9936daa84574c85691effec6b42d7c68",
+  "official_source_verification": {
+    "passed": true,
+    "upstream_url": "https://github.com/mlcommons/inference_results_v5.1/blob/main/summary_results.json",
+    "upstream_blob_sha1": "dec222fe778b3b607a2f827d323e258964159742",
+    "upstream_sha256": "68c19b46cf5a87f535beae81154d61c3d981fe850ae3d09af530c769b6e0cc68",
+    "source_records": 1448,
+    "selected_records": 43,
+    "snapshot_records": 43,
+    "filter": {
+      "model": "llama2-70b-99",
+      "scenario": "Server",
+      "unit": "Tokens/s",
+      "suite": "datacenter",
+      "category": "closed",
+      "availability": "available",
+      "accelerator_vendors": [
+        "AMD",
+        "NVIDIA"
+      ]
+    },
+    "missing_snapshot_ids": [],
+    "additional_upstream_ids": [],
+    "field_mismatches": {
+      "system_name": [],
+      "submitter": [],
+      "accelerator_description": [],
+      "vendor": [],
+      "server_throughput": []
+    },
+    "system_name_trailing_whitespace_normalized_ids": [
+      "5.1-0002",
+      "5.1-0070"
+    ],
+    "not_in_upstream_json": [
+      "official_table_line"
+    ]
+  },
+  "provenance_boundary": "The pinned official JSON verifies all 43 selected IDs and report fields after trimming two upstream system-name trailing spaces. The local official_table_line metadata is absent from that JSON.",
+  "database_workload_unit_label": "Tokens/s",
+  "table_counts": {
+    "workload": 1,
+    "system": 41,
+    "submission": 43
+  },
+  "source_vendor_summary": {
+    "AMD": {
+      "count": 16,
+      "mean": 43098.85,
+      "min": 24532.7,
+      "max": 153076.0
+    },
+    "NVIDIA": {
+      "count": 27,
+      "mean": 63629.270370370374,
+      "min": 13736.1,
+      "max": 122274.0
+    }
+  },
+  "executed_analysis_query_row_counts": [
+    2,
+    43
+  ],
+  "executed_validation_query_row_counts": [
+    0,
+    1,
+    1,
+    2
+  ],
+  "model_rows": 37,
+  "split_rows": {
+    "train": 29,
+    "test": 8
+  },
+  "recalculated_metrics": {
+    "linear_regression": {
+      "mse": 811831728.1004057,
+      "r_squared": -0.5458576305001779
+    },
+    "decision_tree": {
+      "mse": 88683601.02423708,
+      "r_squared": 0.8311322203871847
+    },
+    "training_mean_baseline": {
+      "mse": 718904134.2792832,
+      "r_squared": -0.36890860889870036
+    }
+  },
+  "extended_model_evaluation": {
+    "repeat_count": 50,
+    "repeated_prediction_rows": 400,
+    "held_out_hardware_combinations": 6
+  }
+}
