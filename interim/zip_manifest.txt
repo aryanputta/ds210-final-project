@@ -9,8 +9,6 @@ data/raw/official/download_manifest.json
 data/raw/official/mlperf_v5_1_llama2_70b_99_server.csv
 data/raw/official/source_verification.json
 data/raw/official/summary_results.json
-interim/INTERIM_REPORT.pdf
-interim/INTERIM_REPORT.tex
 interim/PACKAGE_CONTENTS.md
 interim/REQUIREMENT_BY_REQUIREMENT.md
 interim/VERIFICATION_RECEIPT.md
@@ -58,7 +56,6 @@ outputs/summaries/vendor_throughput_summary.csv
 postgres_validation/package-lock.json
 postgres_validation/package.json
 postgres_validation/validate.mjs
-proposal/Submitted_Proposal.pdf
 requirements.txt
 scripts/audit_evidence.py
 scripts/build_interim_zip.py

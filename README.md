@@ -6,7 +6,7 @@
 
 ## Submission files
 
-- [Interim report (PDF)](interim/INTERIM_REPORT.pdf) explains the progress, SQL design and queries, cleaning, model comparison, challenges, and remaining work.
+- The interim report PDF is a separate Canvas attachment. It explains the progress, SQL design and queries, cleaning, model comparison, challenges, and remaining work.
 - The supporting ZIP contains the code, data, SQL, database, plots, tests, and verification results. Its [contents list](interim/PACKAGE_CONTENTS.md) describes the files.
 
 ## Project files
