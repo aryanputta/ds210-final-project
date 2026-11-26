@@ -91,7 +91,7 @@ Mixed configurations excluded from modeling & 2\\
 Unparseable memory excluded from modeling & 4\\
 Complete modeling sample & 37\\\bottomrule
 \end{tabular}\end{center}
-\file{src/run\_project.py} cleans, loads, analyzes, and plots. \file{src/evaluate\_models.py} runs the additional paired and configuration-held-out evaluations. The ZIP includes both full Python files, row-level predictions, split assignments, tests, and the independent audit receipt.
+I run \file{src/run\_project.py} to clean, load, analyze, and plot the data, then \file{src/evaluate\_models.py} for the paired and configuration-held-out tests. The work is separated into source files for cleaning, SQL loading, analysis, figures, model methods, and evaluation. The ZIP includes those files, row-level predictions, split assignments, tests, and the independent audit receipt.
 
 \textbf{Descriptive analysis and clustering.} The vendor summaries show that the 43 submitted rates vary widely, including within each vendor. The plots compare submission coverage, rate distributions, and throughput against hardware features. K-means uses standardized accelerator count and memory, without throughput as a training label. Its three groups contain 9, 27, and 1 records. I use those groups to describe the hardware in this small sample. The one-record group and the choice of three groups limit what I can infer from clustering.
 
@@ -146,7 +146,7 @@ The result changes when I hold out an entire hardware combination. Linear regres
 Path & Evidence supplied\\\midrule
 \file{sql/schema\_sqlite.sql}, \file{sql/schema.sql} & Executable SQLite and PostgreSQL table definitions\\
 \file{sql/analysis\_queries.sql}, \file{sql/validation\_queries.sql} & Vendor, trace, join, and integrity queries\\
-\file{src/run\_project.py}, \file{src/evaluate\_models.py}, \file{tests/} & Cleaning, database load, paired and held-out models, tests\\
+\file{src/}, \file{tests/} & Entry scripts, separate analysis modules, and tests\\
 \file{data/raw/}, \file{data/processed/} & Pinned official JSON, 43-row verified slice, cleaned and model-ready records\\
 \file{outputs/cs210\_mlperf.sqlite}, \file{outputs/} & Built database, figures, summaries, metrics, checks\\
 \file{scripts/}, \file{requirements.txt}, \file{README.md} & Rebuild scripts, independent audit, validation instructions\\\bottomrule
