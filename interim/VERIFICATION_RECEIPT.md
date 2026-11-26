@@ -56,4 +56,4 @@ Result: 12 pytest tests passed; PGlite PostgreSQL validation passed; independent
 
 Source CSV SHA-256: `79c6b1565f943e1e24992054ba4e6f3e9936daa84574c85691effec6b42d7c68`.
 
-Fresh ZIP extraction rebuilt the database and models, passed all 12 tests, and passed all 22 audit checks. PGlite validation passed in the original workspace. The full rerun log is `interim/full_check.log`. One filter unit test uses three in-memory example records solely to check filter logic; those fixtures are not part of the real-data analysis.
+Fresh ZIP extraction rebuilt the database and models, passed all 12 tests and all 22 audit checks, and passed PGlite validation after `npm ci --offline` installed its pinned package from the local cache. That fresh run used the machine's installed Python packages because pip could not reach its package index during a separate `setup.sh` attempt. The original workspace also passed the full check; its log is `interim/full_check.log`. One filter unit test uses three in-memory example records solely to check filter logic; those fixtures are not part of the real-data analysis.
