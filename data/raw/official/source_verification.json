@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "upstream_url": "https://github.com/mlcommons/inference_results_v5.1/blob/main/summary_results.json",
+  "upstream_blob_sha1": "dec222fe778b3b607a2f827d323e258964159742",
+  "upstream_sha256": "68c19b46cf5a87f535beae81154d61c3d981fe850ae3d09af530c769b6e0cc68",
+  "source_records": 1448,
+  "selected_records": 43,
+  "snapshot_records": 43,
+  "filter": {
+    "model": "llama2-70b-99",
+    "scenario": "Server",
+    "unit": "Tokens/s",
+    "suite": "datacenter",
+    "category": "closed",
+    "availability": "available",
+    "accelerator_vendors": [
+      "AMD",
+      "NVIDIA"
+    ]
+  },
+  "missing_snapshot_ids": [],
+  "additional_upstream_ids": [],
+  "field_mismatches": {
+    "system_name": [],
+    "submitter": [],
+    "accelerator_description": [],
+    "vendor": [],
+    "server_throughput": []
+  },
+  "system_name_trailing_whitespace_normalized_ids": [
+    "5.1-0002",
+    "5.1-0070"
+  ],
+  "not_in_upstream_json": [
+    "official_table_line"
+  ]
+}

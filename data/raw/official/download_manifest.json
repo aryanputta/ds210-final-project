@@ -1,0 +1,23 @@
+{
+  "source_url": "file:///Users/srini/CS210_ProjectProposal/data/raw/official/summary_results.json",
+  "sha256": "68c19b46cf5a87f535beae81154d61c3d981fe850ae3d09af530c769b6e0cc68",
+  "source_records": 1448,
+  "selected_records": 43,
+  "filter": {
+    "model": "llama2-70b-99",
+    "scenario": "Server",
+    "performance_units": "Tokens/s",
+    "accelerator_vendors": [
+      "AMD",
+      "NVIDIA"
+    ]
+  },
+  "snapshot_comparison": {
+    "snapshot_rows": 43,
+    "downloaded_rows": 43,
+    "missing_submission_ids": [],
+    "additional_submission_ids": [],
+    "throughput_mismatches": [],
+    "matches_checked_in_snapshot": true
+  }
+}
