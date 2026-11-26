@@ -7,7 +7,7 @@ I used SQL and Python to examine 43 public MLPerf Inference v5.1 results for Lla
 ## Submission files
 
 - [Interim report (PDF)](interim/INTERIM_REPORT.pdf) explains the progress, SQL design and queries, cleaning, model comparison, challenges, and remaining work.
-- [Supporting files (ZIP)](interim/CS210_Interim_Submission.zip) contains the code, data, SQL, database, plots, tests, and verification results.
+- The supporting ZIP contains the code, data, SQL, database, plots, tests, and verification results. Its [contents list](interim/PACKAGE_CONTENTS.md) describes the files.
 
 ## Project files
 
