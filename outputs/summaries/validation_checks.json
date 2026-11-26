@@ -1,0 +1,15 @@
+{
+  "input_unique_submissions": true,
+  "foreign_keys_and_join": true,
+  "sql_pandas_vendor_counts_match": true,
+  "sql_pandas_vendor_summary_match": true,
+  "all_records_joined": true,
+  "sql_vendor_counts": {
+    "AMD": 16,
+    "NVIDIA": 27
+  },
+  "pandas_vendor_counts": {
+    "AMD": 16,
+    "NVIDIA": 27
+  }
+}

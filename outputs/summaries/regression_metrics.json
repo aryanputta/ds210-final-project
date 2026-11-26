@@ -1,0 +1,18 @@
+{
+  "target": "server_throughput_tokens_per_second",
+  "features": [
+    "accelerator_count",
+    "memory_gb_per_accelerator"
+  ],
+  "split": "80% train / 20% test; random_state=42",
+  "train_rows": 29,
+  "test_rows": 8,
+  "mse": 811831728.1004057,
+  "r_squared": -0.5458576305001779,
+  "coefficients": {
+    "accelerator_count": 13422.486377953313,
+    "memory_gb_per_accelerator": -217.48270198643885
+  },
+  "intercept": -9288.784531725403,
+  "limitation": "Records are benchmark submissions, not controlled experiments; software and system differences are not modeled."
+}

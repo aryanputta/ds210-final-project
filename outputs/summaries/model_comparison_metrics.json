@@ -1,0 +1,71 @@
+{
+  "target": "server_throughput_tokens_per_second",
+  "features": [
+    "accelerator_count",
+    "memory_gb_per_accelerator"
+  ],
+  "split": "80% train / 20% test; random_state=42",
+  "train_rows": 29,
+  "test_rows": 8,
+  "train_submission_ids": [
+    "5.1-0067",
+    "5.1-0031",
+    "5.1-0016",
+    "5.1-0030",
+    "5.1-0026",
+    "5.1-0085",
+    "5.1-0023",
+    "5.1-0047",
+    "5.1-0001",
+    "5.1-0081",
+    "5.1-0013",
+    "5.1-0025",
+    "5.1-0002",
+    "5.1-0073",
+    "5.1-0060",
+    "5.1-0005",
+    "5.1-0095",
+    "5.1-0088",
+    "5.1-0006",
+    "5.1-0086",
+    "5.1-0066",
+    "5.1-0080",
+    "5.1-0024",
+    "5.1-0061",
+    "5.1-0046",
+    "5.1-0049",
+    "5.1-0015",
+    "5.1-0028",
+    "5.1-0075"
+  ],
+  "test_submission_ids": [
+    "5.1-0045",
+    "5.1-0027",
+    "5.1-0007",
+    "5.1-0079",
+    "5.1-0090",
+    "5.1-0068",
+    "5.1-0014",
+    "5.1-0069"
+  ],
+  "models": {
+    "linear_regression": {
+      "mse": 811831728.1004057,
+      "r_squared": -0.5458576305001779
+    },
+    "decision_tree": {
+      "mse": 88683601.02423708,
+      "r_squared": 0.8311322203871847
+    },
+    "training_mean_baseline": {
+      "mse": 718904134.2792832,
+      "r_squared": -0.36890860889870036
+    }
+  },
+  "decision_tree_settings": {
+    "max_depth": 3,
+    "min_samples_leaf": 2,
+    "random_state": 42
+  },
+  "limitation": "Records are benchmark submissions, not controlled experiments; software and system differences are not modeled."
+}

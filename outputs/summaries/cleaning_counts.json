@@ -1,0 +1,20 @@
+{
+  "source_rows": 43,
+  "unique_submission_rows": 43,
+  "duplicate_rows_removed": 0,
+  "descriptive_rows": 43,
+  "model_rows": 37,
+  "mixed_or_unparsed_excluded_from_models": 6,
+  "mixed_configuration_rows": 2,
+  "missing_accelerator_count_rows": 0,
+  "missing_memory_rows": 4,
+  "unparseable_hardware_rows": 4,
+  "vendor_rows": {
+    "AMD": 16,
+    "NVIDIA": 27
+  },
+  "model_vendor_rows": {
+    "AMD": 14,
+    "NVIDIA": 23
+  }
+}

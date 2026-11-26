@@ -1,0 +1,4 @@
+cluster,records,avg_accelerators,avg_memory_gb,avg_throughput
+0,9,8.0,256.0,34401.600000000006
+1,27,8.0,160.37037037037038,62220.46666666667
+2,1,4.0,141.0,13736.1
