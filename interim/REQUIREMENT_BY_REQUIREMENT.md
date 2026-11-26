@@ -26,6 +26,3 @@ Member named in the proposal: Aryan Putta
 - The pinned official JSON blob hash and all 43 selected rows match the local CSV after two system-name trailing-space normalizations. The upstream `Performance_Units` field confirms Tokens/s. `official_table_line` is local metadata and not present in the JSON.
 - The ZIP passes `unzip -t`.
 
-## Review before Canvas upload
-
-The supplied course guideline says students may use writing tools but must not submit generated contents directly. Verify the source/results and rewrite report prose in your own words. The proposal names only Aryan Putta; add any omitted group members if applicable. Upload `INTERIM_REPORT.pdf` and `CS210_Interim_Submission.zip` to the interim assignment.
